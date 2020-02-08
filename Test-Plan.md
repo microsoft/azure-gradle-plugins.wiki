@@ -14,9 +14,9 @@ this [tutorial](https://guides.gradle.org/building-java-applications/) to create
 modifying file **gradle/wrapper/gradle-wrapper.properties**, now you can use `.\gradlew`(`./gradlew` for linux) for executing gradle commands. Use this [page](https://chocolatey.org/packages/gradle#versionhistory)
 to find some popular gradle versions, we should test the following versions: 
 
-    - Gradle 6.0.1
-    - Gradle 5.6.2
-    - Gradle Gradle 4.10.2
+- Gradle 6.0.1
+- Gradle 5.6.2
+- Gradle Gradle 4.10.2
 
 ## Azure Functions Core Tools
 
@@ -24,27 +24,27 @@ There are several ways of installing [Azure Functions Core Tools](https://aka.ms
 All types need to be tested, and we need to test some cases when multiple Azure Functions Core Tools installations are at the same machine. 
 As a special case, you need to test the case when the tool is not installed yet for a good error message. The following ways should be tested:
 
-    - No installations
-    - npm
-    - apt-get
-    - brew
-    - choco
-    - npm + choco (windows)
-    - apt-get + npm
-    - brew + npm
+- No installations
+- npm
+- apt-get
+- brew
+- choco
+- npm + choco (windows)
+- apt-get + npm
+- brew + npm
 
 ## Authentication
 
 The gradle plugin supports all kinds of [authentication ways](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication) except maven settings. 
 (you should not use **serverId**). The following cases should be tested: 
 
-    - Not login and no auth configurations (Default: auto) -> device login or OAuth due to whether browser is avaialable
-    - Service Principles in plugin configuration (key | cert | cert with password) -> Can deploy with right SP configuration
-    - Bad Service Principles configuration (missing key | missing cert | cert with wrong password) -> Cannot pass auth with good error message
-    - mvn azure:login -> Can deploy with right subscription id (need to test four cases with subscription id is set and not set in build.gradle or use 'mvn azure:select-subscripion')  
-    - Azure Cli -> Can deploy with right subscription id (need to test four cases with subscription id is set and not set in build.gradle or use 'az account set --subscripion=xxx')
-    - Cloud shell -> Can deploy with right subscription id (need to two four cases with subscription id is set and not set in build.gradle)
-    
+- Not login and no auth configurations (Default: auto) -> device login or OAuth due to whether browser is avaialable
+- Service Principles in plugin configuration (key | cert | cert with password) -> Can deploy with right SP configuration
+- Bad Service Principles configuration (missing key | missing cert | cert with wrong password) -> Cannot pass auth with good error message
+- mvn azure:login -> Can deploy with right subscription id (need to test four cases with subscription id is set and not set in build.gradle or use 'mvn azure:select-subscripion')  
+- Azure Cli -> Can deploy with right subscription id (need to test four cases with subscription id is set and not set in build.gradle or use 'az account set --subscripion=xxx')
+- Cloud shell -> Can deploy with right subscription id (need to two four cases with subscription id is set and not set in build.gradle)
+
 For the following properties can be set in **build.gradle** for Service Principles in plugin configuration 
 
  Property | Required | Description
@@ -58,24 +58,24 @@ For the following properties can be set in **build.gradle** for Service Principl
    
    Here is a sample configuration for **authentication**:
    
-    ```groovy
-    azurefunctions {
-       ...
-       authentication {        
-            client = 'df4d03fa-135b-4b7b-932d-2f2ba6449792'
-            tenant = '72f988bf-86f1-41af-91ab-2d7cd011db47'
-            key = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
-            environment = 'AZURE'
-        }
+```
+azurefunctions {
+   ...
+   authentication {        
+        client = 'df4d03fa-135b-4b7b-932d-2f2ba6449792'
+        tenant = '72f988bf-86f1-41af-91ab-2d7cd011db47'
+        key = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+        environment = 'AZURE'
     }
-    ```
+}
+```
 ## Telemetry
 Patch the Application-Insight jar as described in *vsc-java-test*, check the normal/error trace by at *${user.home}/applicationinsight-output.txt* like the following:
 
-    ```json
-    "name":"LocalRunTask_Decorated.start",
-    "properties": { "pluginVersion":"1.0.0-SNAPSHOT","pluginName":"azurefunctions","installationId":"a5d32983f792076e1f6c8b7c9b4... }
-    ```
+```json
+"name":"LocalRunTask_Decorated.start",
+"properties": { "pluginVersion":"1.0.0-SNAPSHOT","pluginName":"azurefunctions","installationId":"a5d32983f792076e1f6c8b7c9b4... }
+```
 
 
 ## Package
@@ -98,9 +98,9 @@ You should check carefully of the **lib** folder for added third-party libraries
     
 add **org.zeroturnaround:zt-zip** in **build.gradle**:
 
-    ```
-    compile group: 'org.zeroturnaround', name: 'zt-zip', version: '1.6'
-    ```
+```
+compile group: 'org.zeroturnaround', name: 'zt-zip', version: '1.6'
+```
 will add three jars : org.zeroturnaround:zt-zip and commons-io:commons-io and org.slf4j:slf4j-api in *lib* folder, but will not add junit:junit and log4j:log4j and org.slf4j:slf4j-log4j12 in *lib* folder.
 
 There is another case of checking dependencies should be updated with **build.gradle**, eg: remove the org.zeroturnaround:zt-zip from *build.gradle*, the commons-io:commons-io and org.slf4j:slf4j-api in *lib* folder will be removed.
@@ -114,16 +114,16 @@ see this [doc](https://docs.gradle.org/current/userguide/java_library_plugin.htm
 
 Here are all the test cases for package: 
 
-    - check referenced libraries and their non-test depdencies are copied to the *lib* folder
-    - check referenced libraries in test scope and their depdencies are NOT copied to the *lib* folder
-    - check when removing libraries from *build.gradle*, the jars and their all depdencies are removed from the *lib* folder when `.\gradlew azureFunctionsPackage` finishes
-    - check the classes in src/main folder are included in the only jar on the root of staging folder
-    - check the classes in src/test folder are NOT included in the only jar on the root of staging folder
-    - check host.json and local.settings.json and <function-name>/function.json are copied to the staging folder, when changing the content of host.json and local.settings.json, the files in staging folders are changed too, changing the function name in Function.java will remove the old folder with old function name
-    - check the staging folder can be run succesfully by executing `func host start` on staging folder 
-    - check the `azureFunctionsPackage` task will fail if the Function.java and FunctionTest.java are deleted. (maven case will be executed successfuly, will discuss this case with PM)
-    - *azureFunctionsPackage* can be run successfully on multiple functions(add some functions using *mvn azure-functions:add*) with more directories with the function names at staging folder
-    - *azureFunctionsRun* can be run successfully when there is no host.json or local.settings.json
+- check referenced libraries and their non-test depdencies are copied to the *lib* folder
+- check referenced libraries in test scope and their depdencies are NOT copied to the *lib* folder
+- check when removing libraries from *build.gradle*, the jars and their all depdencies are removed from the *lib* folder when `.\gradlew azureFunctionsPackage` finishes
+- check the classes in src/main folder are included in the only jar on the root of staging folder
+- check the classes in src/test folder are NOT included in the only jar on the root of staging folder
+- check host.json and local.settings.json and <function-name>/function.json are copied to the staging folder, when changing the content of host.json and local.settings.json, the files in staging folders are changed too, changing the function name in Function.java will remove the old folder with old function name
+- check the staging folder can be run succesfully by executing `func host start` on staging folder 
+- check the `azureFunctionsPackage` task will fail if the Function.java and FunctionTest.java are deleted. (maven case will be executed successfuly, will discuss this case with PM)
+- *azureFunctionsPackage* can be run successfully on multiple functions(add some functions using *mvn azure-functions:add*) with more directories with the function names at staging folder
+- *azureFunctionsRun* can be run successfully when there is no host.json or local.settings.json
  
 ## Package Zip
 
@@ -134,34 +134,34 @@ The gradle plugin supports to package staging folder as a zip file, you can use 
 
 The gradle plugin supports to local run the staging folder using `.\gradlew azureFunctionsRun`, you should verify:
     
-    - *azureFunctionsRun* can be run without *azureFunctionsPackage* and *azureFunctionsPackageZip*, the http-trigger can be accessed in browser
-    - *azureFunctionsRun* should be able to launch local functions with debug parameter(localDebug = "transport=dt_socket,server=y,suspend=n,address=5005" in *build.gradle*), which can be attached in VSCode with java debugger plugin(5005).
-    - *azureFunctionsRun* can report port issue when 7071 is occupied by another command *func host start*
-    - Use *ctrl+c* to stop *azureFunctionsRun* will cause the `http://localhost:7071/api/HttpTrigger-Java` un-available.
-    - *azureFunctionsRun* fails when the files: Function.java and FunctionTest.java are deleted.(maven case will be executed successfully, will discuss this case with PM)
-    - *azureFunctionsRun* can be run successfully on multiple functions(add some functions using *mvn azure-functions:add*)
-    - *azureFunctionsRun* can be run successfully when there is no host.json or local.settings.json
+- *azureFunctionsRun* can be run without *azureFunctionsPackage* and *azureFunctionsPackageZip*, the http-trigger can be accessed in browser
+- *azureFunctionsRun* should be able to launch local functions with debug parameter(localDebug = "transport=dt_socket,server=y,suspend=n,address=5005" in *build.gradle*), which can be attached in VSCode with java debugger plugin(5005).
+- *azureFunctionsRun* can report port issue when 7071 is occupied by another command *func host start*
+- Use *ctrl+c* to stop *azureFunctionsRun* will cause the `http://localhost:7071/api/HttpTrigger-Java` un-available.
+- *azureFunctionsRun* fails when the files: Function.java and FunctionTest.java are deleted.(maven case will be executed successfully, will discuss this case with PM)
+- *azureFunctionsRun* can be run successfully on multiple functions(add some functions using *mvn azure-functions:add*)
+- *azureFunctionsRun* can be run successfully when there is no host.json or local.settings.json
 
 ## Deploy
 The gradle plugin supports to deploy azure cloud according the settings at *azurefunctions* section of *build.gradle* using `.\gradlew azureFunctionsDeploy`, you should verify:
 
-     - *azureFunctionsDeploy* can be run successfully for *fabrikam-functions* creating new azure windows functions by using non-exist appName, verify subscription/resourceGroup/pricingTier/region/os and app settings are the same with configuration.
-     - *azureFunctionsDeploy* can be run successfully for *fabrikam-functions* updating an existing windows functions by using existing appName, verify app settings are updated
-     - *azureFunctionsDeploy* can be run successfully for *linux* os
-     - *azureFunctionsDeploy* can be run successfully for *docker* os, with public and non-public images. 
-     - *azureFunctionsDeploy* can be run successfully for different deployment types, eg:  deployment { type = 'run_from_blob' }
-     - *azureFunctionsDeploy* can be run successfully on multiple functions(add some functions using *mvn azure-functions:add*)
+ - *azureFunctionsDeploy* can be run successfully for *fabrikam-functions* creating new azure windows functions by using non-exist appName, verify subscription/resourceGroup/pricingTier/region/os and app settings are the same with configuration.
+ - *azureFunctionsDeploy* can be run successfully for *fabrikam-functions* updating an existing windows functions by using existing appName, verify app settings are updated
+ - *azureFunctionsDeploy* can be run successfully for *linux* os
+ - *azureFunctionsDeploy* can be run successfully for *docker* os, with public and non-public images. 
+ - *azureFunctionsDeploy* can be run successfully for different deployment types, eg:  deployment { type = 'run_from_blob' }
+ - *azureFunctionsDeploy* can be run successfully on multiple functions(add some functions using *mvn azure-functions:add*)
      
 The sample configuration for private docker image are:
 
-    ```groovy
-    runtime {
-      os = 'docker'
-      image = 'redis'
-      registryUrl = 'http://192.168.56.101:5000/v2'
-      authentication {
-        username = 'a'
-        password = 'b'
-      }
-    }
-    ```
+```groovy
+runtime {
+  os = 'docker'
+  image = 'redis'
+  registryUrl = 'http://192.168.56.101:5000/v2'
+  authentication {
+    username = 'a'
+    password = 'b'
+  }
+}
+```
