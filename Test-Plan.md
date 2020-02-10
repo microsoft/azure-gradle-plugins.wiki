@@ -18,6 +18,10 @@ to find some popular gradle versions, we should test the following versions:
 - Gradle 5.6.2
 - Gradle Gradle 4.10.2
 
+
+## Java versions
+Azure functions only support Java 8, you need to test whether there is a warning "Azure Functions only support JDK 8, which is lower than local JDK version <you java version>" on JDK 13 for local run and deploy.
+
 ## Azure Functions Core Tools
 
 There are several ways of installing [Azure Functions Core Tools](https://aka.ms/azfunc-install), for example, use npm, chocolate, brew and apt-get. 
@@ -70,6 +74,19 @@ azurefunctions {
 }
 ```
 ## Telemetry
+#### First time notice
+When running first time on the machine (marked by file <user_home>/.azure/gradleplugins.properties), there will be a notice like the following message, verify it is shown first time and disappeared next time.
+```
+Data/Telemetry
+---------
+This project collects usage data and sends it to Microsoft to help improve our products and services.
+Read Microsoft's privacy statement to learn more: https://privacy.microsoft.com/en-us/privacystatement.
+
+You can change your telemetry configuration through 'allowTelemetry' property.
+For more information, please go to https://aka.ms/azure-gradle-config.
+```
+
+#### Collect BI data
 Patch the Application-Insight jar as described in *vsc-java-test*, check the normal/error trace by at *${user.home}/applicationinsight-output.txt* like the following:
 
 ```json
