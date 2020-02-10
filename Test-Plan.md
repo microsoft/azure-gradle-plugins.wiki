@@ -156,8 +156,8 @@ The gradle plugin supports to local run the staging folder using `.\gradlew azur
 - *azureFunctionsRun* can be run without *azureFunctionsPackage* and *azureFunctionsPackageZip*, the http-trigger can be accessed in browser [**P2**]
 - *azureFunctionsRun* should be able to launch local functions with debug parameter(localDebug = "transport=dt_socket,server=y,suspend=n,address=5005" in *build.gradle*), which can be attached in VSCode with java debugger plugin(5005). [**P0**]
 - *azureFunctionsRun* can report port issue when 7071 is occupied by another command *func host start*
-- Use *ctrl+c* to stop *azureFunctionsRun* will cause the `http://localhost:7071/api/HttpTrigger-Java` un-available.
-- *azureFunctionsRun* fails when the files: Function.java and FunctionTest.java are deleted.(maven case will be executed successfully, will discuss this case with PM) [**P0**]
+- Use *ctrl+c* to stop *azureFunctionsRun* will cause the `http://localhost:7071/api/HttpTrigger-Java` un-available. [**P0**]
+- *azureFunctionsRun* fails when the files: Function.java and FunctionTest.java are deleted.(maven case will be executed successfully, will discuss this case with PM) [**P2**]
 - *azureFunctionsRun* can be run successfully on multiple functions(add some functions using *mvn azure-functions:add*) [**P2**]
 - *azureFunctionsRun* can be run successfully when there is no host.json or local.settings.json [**P2**]
 
