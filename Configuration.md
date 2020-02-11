@@ -7,6 +7,7 @@ This Gradle Plugin supports the following configuration properties:
 Property | Required | Description
 ---|---|---
 `allowTelemetry`| false | Specifies whether to allow this plugin to send telemetry data; default value is **true**.
+`authentication`| false | Specifies then authentication method and default type is **auto**, details could be found in [Authentication](#Authentication) section.
 `subscription`| false | Specifies the target subscription. Use this setting when you have multiple subscriptions in your azure account.
 `resourceGroup` | true | Specifies the Azure Resource Group for your Azure Functions.
 `appName` | true | Specifies the name of your Azure Functions.
@@ -18,6 +19,30 @@ Property | Required | Description
 `appSettings` | false | Specifies the application settings for your Azure Functions, which are defined in name-value pairs `deployment` | false | Specifies the deployment approach you want to use.<br>The default value is **`zip`**. When `deploymentType` is **zip** and **WEBSITE_RUN_FROM_PACKAGE** in appSettings values **1**, the function will be deployed and run from package, you may visit [here](https://docs.microsoft.com/en-us/azure/azure-functions/run-functions-from-deployment-package) for more information.
 `localDebug` | false | The config string of debug options, you may visit [here](https://docs.oracle.com/javase/7/docs/technotes/guides/jpda/conninv.html) for more information. The default value is `transport=dt_socket,server=y,suspend=n,address=5005`;
 >*: This setting will be used to create a new Azure Functions if specified Azure Functions does not exist; if target Azure Functions already exists, this setting will be ignored.
+
+### Authentication
+
+Property | Required | Description
+   ---|---|---
+   type | false | Specifies which authentication method will be used, see [document](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication#authtype-coming-soon-will-start-from-web-app-190) for more types.
+   client | false | Specifies the Client ID of your service principal.
+   tenant | false | Specifies the Tenant ID of your service principal.
+   key | false | Specifies the password if your service principal uses password authentication.
+   certificate | false | Specifies the absolute path of your certificate if your service principal uses certificate authentication.<br>**Note**: Only PKCS12 certificates are supported.
+   certificatePassword | false | Specifies the password for your certificate, if there is any.
+   environment | false | Specifies the target Azure cloud environment; the default value is **AZURE**.<br>The possible values are: <br>- `AZURE`<br>- `AZURE_CHINA`<br>- `AZURE_GERMANY`<br>- `AZURE_US_GOVERNMENT`
+   
+authentication {               
+   type = 'azure_cli' // or 'auto' 
+}
+
+authentication {        
+     client = 'df4d03fa-135b-4b7b-932d-2f2ba6449792'
+     tenant = '72f988bf-86f1-41af-91ab-2d7cd011db47'
+     key = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+     environment = 'AZURE'
+}
+
 ### Supported Regions
 All valid regions are listed as below. Read more at [Azure Region Availability](https://azure.microsoft.com/en-us/regions/services/).
 - `westus`
