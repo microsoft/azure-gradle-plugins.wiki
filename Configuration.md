@@ -32,18 +32,21 @@ Property | Required | Description
    certificate | false | Specifies the absolute path of your certificate if your service principal uses certificate authentication.<br>**Note**: Only PKCS12 certificates are supported.
    certificatePassword | false | Specifies the password for your certificate, if there is any.
    environment | false | Specifies the target Azure cloud environment; the default value is **AZURE**.<br>The possible values are: <br>- `AZURE`<br>- `AZURE_CHINA`<br>- `AZURE_GERMANY`<br>- `AZURE_US_GOVERNMENT`
-   
+ 
+Some examples:
+```groovy
 authentication {               
    type = 'azure_cli' // or 'auto' 
 }
-
+```
+```groovy
 authentication {        
      client = 'df4d03fa-135b-4b7b-932d-2f2ba6449792'
      tenant = '72f988bf-86f1-41af-91ab-2d7cd011db47'
      key = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
      environment = 'AZURE'
 }
-
+```
 ### Supported Regions
 All valid regions are listed as below. Read more at [Azure Region Availability](https://azure.microsoft.com/en-us/regions/services/).
 - `westus`
