@@ -1,6 +1,6 @@
 > Azure Function Gradle Plugin is in Alpha stage, API may be changed or removed in stable releases.
 
-# How to use Gradle plugin for Azure Functions 
+# How to use Azure Functions Plugin for gradle
 
 ## Prerequisites 
 In current version, only windows(local) is tested, please install:
