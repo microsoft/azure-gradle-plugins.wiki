@@ -1,4 +1,4 @@
-# How to use gradle to develop Azure Functions
+# How to develop Azure Functions use gradle
 
 ## Prerequisites
 
