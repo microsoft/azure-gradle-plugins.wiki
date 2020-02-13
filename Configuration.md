@@ -1,8 +1,8 @@
-# Gradle Functions Plugin Configuration
+# Configuration for Azure Functions Plugin for gradle
 
-Gradle Plugin for Azure Functions supports below configuration properties in file *build.gradle*:
+Azure Functions Plugin for gradle supports below configuration properties in file *build.gradle*:
 
-This Gradle Plugin supports the following configuration properties:
+This Plugin supports the following configuration properties:
 
 Property | Required | Description
 ---|---|---
