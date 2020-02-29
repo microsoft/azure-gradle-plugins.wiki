@@ -33,20 +33,11 @@ Open the generated folder `fabrikam-functions` in VSCode, create a new file `bui
 
 ```groovy
 
-buildscript {
-  repositories {
-    mavenCentral()
-    maven {
-        url 'https://oss.sonatype.org/content/repositories/snapshots/'
-    }
-  }
-  dependencies {
-    classpath "com.microsoft.azure:azure-functions-gradle-plugin:1.0.0-SNAPSHOT"
-  }
+plugins {
+  id "com.microsoft.azure.azurefunctions" version "1.0.0-RC"
 }
 
 apply plugin: "java"
-apply plugin: "com.microsoft.azure.azurefunctions"
 
 sourceCompatibility = '1.8'
 targetCompatibility = '1.8'
