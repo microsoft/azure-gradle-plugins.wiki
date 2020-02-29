@@ -21,20 +21,10 @@ az account set -s <your subscription id>
 
 the content of build.gradle, remember to replace <your subscription ID>：
 ```groovy
-buildscript {
-  repositories {
-    mavenCentral()
-    maven {
-        url 'https://oss.sonatype.org/content/repositories/snapshots/'
-    }
-  }
-  dependencies {
-    classpath "com.microsoft.azure:azure-functions-gradle-plugin:1.0.0-SNAPSHOT"
-  }
+plugins {
+  id "com.microsoft.azure.azurefunctions" version "1.0.0-RC"
 }
-
 apply plugin: "java"
-apply plugin: "com.microsoft.azure.azurefunctions"
 
 group 'com.fabrikam.functions'
 version '1.0-SNAPSHOT'
