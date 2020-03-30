@@ -34,7 +34,7 @@ Open the generated folder `fabrikam-functions` in VSCode, create a new file `bui
 ```groovy
 
 plugins {
-  id "com.microsoft.azure.azurefunctions" version "1.0.0-RC"
+  id "com.microsoft.azure.azurefunctions" version "1.1.0"
 }
 
 apply plugin: "java"
