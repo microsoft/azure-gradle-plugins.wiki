@@ -1,4 +1,3 @@
-> Azure Function Gradle Plugin is in Alpha stage, API may be changed or removed in stable releases.
 
 # How to use Azure Functions Plugin for gradle
 
