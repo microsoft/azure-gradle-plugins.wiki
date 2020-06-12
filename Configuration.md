@@ -18,6 +18,9 @@ Property | Required | Description
 `appServicePlanName` | false | Specifies the name of the existing App Service Plan when you do not want to create a new one.
 `appSettings` | false | Specifies the application settings for your Azure Functions, which are defined in name-value pairs `deployment` | false | Specifies the deployment approach you want to use.<br>The default value is **`zip`**. When `deploymentType` is **zip** and **WEBSITE_RUN_FROM_PACKAGE** in appSettings values **1**, the function will be deployed and run from package, you may visit [here](https://docs.microsoft.com/en-us/azure/azure-functions/run-functions-from-deployment-package) for more information.
 `localDebug` | false | The config string of debug options, you may visit [here](https://docs.oracle.com/javase/7/docs/technotes/guides/jpda/conninv.html) for more information. The default value is `transport=dt_socket,server=y,suspend=n,address=5005`;
+`appInsightsKey` | false | Specifies the instrumentation key of application insights which will bind to your function app.
+`appInsightsInstance` | false | Specifies the name of application insights which will bind to your function app, must be in the same resource group with function app.
+`disableAppInsights` | false | Specifies whether to disable application insights for your function app, default value is **false**.
 >*: This setting will be used to create a new Azure Functions if specified Azure Functions does not exist; if target Azure Functions already exists, this setting will be ignored.
 
 
