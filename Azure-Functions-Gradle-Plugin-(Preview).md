@@ -21,7 +21,7 @@ az account set -s <your subscription id>
 the content of build.gradle, remember to replace <your subscription ID>：
 ```groovy
 plugins {
-  id "com.microsoft.azure.azurefunctions" version "1.3.0"
+  id "com.microsoft.azure.azurefunctions" version "1.4.0"
 }
 apply plugin: "java"
 
