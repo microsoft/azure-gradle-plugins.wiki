@@ -34,7 +34,7 @@ Open the generated folder `fabrikam-functions` in VSCode, create a new file `bui
 ```groovy
 
 plugins {
-  id "com.microsoft.azure.azurefunctions" version "1.2.0"
+  id "com.microsoft.azure.azurefunctions" version "1.4.0"
 }
 
 apply plugin: "java"
@@ -54,7 +54,7 @@ repositories {
 dependencies {
     implementation 'commons-io:commons-io:2.6'
     testCompile group: 'junit', name: 'junit', version: '4.12'
-    implementation 'com.microsoft.azure.functions:azure-functions-java-library:1.3.1'
+    implementation 'com.microsoft.azure.functions:azure-functions-java-library:1.4.1'
 }
 azurefunctions {
     subscription = '__SUBSCRIPTION_ID__'
