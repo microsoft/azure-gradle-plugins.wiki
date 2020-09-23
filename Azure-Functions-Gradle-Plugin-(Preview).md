@@ -29,7 +29,7 @@ group 'com.fabrikam.functions'
 version '1.0-SNAPSHOT'
  
 dependencies {
-  implementation 'com.microsoft.azure.functions:azure-functions-java-library:1.3.1'
+  implementation 'com.microsoft.azure.functions:azure-functions-java-library:1.4.0'
   testCompile 'org.mockito:mockito-core:2.23.4'
   testCompile 'org.junit.jupiter:junit-jupiter-api:5.4.2'
 }
