@@ -54,7 +54,7 @@ repositories {
 dependencies {
     implementation 'commons-io:commons-io:2.6'
     testCompile group: 'junit', name: 'junit', version: '4.12'
-    implementation 'com.microsoft.azure.functions:azure-functions-java-library:1.4.1'
+    implementation 'com.microsoft.azure.functions:azure-functions-java-library:1.4.0'
 }
 azurefunctions {
     subscription = '__SUBSCRIPTION_ID__'
