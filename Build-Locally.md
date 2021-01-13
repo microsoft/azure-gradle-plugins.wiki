@@ -12,12 +12,14 @@
 
 * Use gradle plugin at local maven repository
     ```
-    repositories {
+    buildscript{
+      repositories {
         mavenLocal()
         mavenCentral()
-    }
-    dependencies {
-       classpath "com.microsoft.azure:azure-functions-gradle-plugin:1.6.0-SNAPSHOT"
+      }
+      dependencies {
+        classpath "com.microsoft.azure:azure-functions-gradle-plugin:1.6.0-SNAPSHOT"
+      }
     }
     ```
 
