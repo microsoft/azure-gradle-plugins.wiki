@@ -4,6 +4,7 @@ Azure WebApp Plugin for gradle supports below configuration properties in file *
 
 This Plugin supports the following configuration properties, it is :
 
+
 Property | Required | Description
 ---|---|---
 `allowTelemetry`| false | Specifies whether to allow this plugin to send telemetry data; default value is **true**.
@@ -58,7 +59,7 @@ For Java SE
 runtime {
     os = 'windows'
     javaVersion ='Java 11'
-    webContainer = 'JavaSe'
+    webContainer = 'Java SE'
 }
 ```
 For Tomcat runtime configuration: 
