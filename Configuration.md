@@ -7,7 +7,7 @@ This Plugin supports the following configuration properties:
 Property | Required | Description
 ---|---|---
 `allowTelemetry`| false | Specifies whether to allow this plugin to send telemetry data; default value is **true**.
-`authentication`| false | Specifies then authentication method and default type is **auto**, details could be found in [Authentication](#Authentication) section.
+`auth`| false | Specifies then authentication method and default type is **auto**, details could be found in [Authentication](#Authentication) section.
 `subscription`| false | Specifies the target subscription. Use this setting when you have multiple subscriptions in your azure account.
 `resourceGroup` | true | Specifies the Azure Resource Group for your Azure Functions.
 `appName` | true | Specifies the name of your Azure Functions.
