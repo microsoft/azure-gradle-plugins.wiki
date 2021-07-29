@@ -43,7 +43,7 @@ authentication {
 }
 ```
 ```groovy
-authentication {        
+auth {        
      client = 'df4d03fa-135b-4b7b-932d-2f2ba6449792'
      tenant = '72f988bf-86f1-41af-91ab-2d7cd011db47'
      key = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
