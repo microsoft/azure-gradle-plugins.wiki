@@ -2,7 +2,7 @@
 
 Azure WebApp Plugin for gradle supports below configuration properties in file *build.gradle*:
 
-This Plugin supports the following configuration properties, it is :
+This Plugin supports the following configuration properties, they are :
 
 
 Property | Required | Description
