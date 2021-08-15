@@ -22,8 +22,8 @@ Execute your maven commands with proxy arguments, eg:`-Dhttps.proxyHost=192.168.
 Example:
 
 ```cmd
-gradle azurewebappdeploy -Dhttps.proxyHost=192.168.1.102 -Dhttps.proxyPort=8080
-gradle azurewebappdeploy  -Dhttps.proxyHost=192.168.1.102 -Dhttps.proxyPort=8081 -Dhttps.proxyUser=user -Dhttps.proxyPassword=pass
+gradle azurewebappdeploy -Dhttps.proxyHost=192.168.1.102 -Dhttps.proxyPort=8080 --no-daemon
+gradle azurewebappdeploy  -Dhttps.proxyHost=192.168.1.102 -Dhttps.proxyPort=8081 -Dhttps.proxyUser=user -Dhttps.proxyPassword=pass --no-daemon
 ```
 
 > Note: Gradle plugins require you to add command argument:`--no-daemon` to avoid use previous proxy configuration caused by gradle daemon, eg: 
