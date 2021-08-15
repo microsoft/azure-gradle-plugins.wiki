@@ -29,5 +29,3 @@ gradle azurewebappdeploy  -Dhttps.proxyHost=192.168.1.102 -Dhttps.proxyPort=8081
 > Note: Gradle plugins require you to add command argument:`--no-daemon` to avoid use previous proxy configuration caused by gradle daemon, eg: 
 `-Dhttps.proxyHost=192.168.1.100 -Dhttps.proxyPort=8080 --no-daemon`
 
-### Maven Configuration(username, password supported)
-see [here](https://maven.apache.org/guides/mini/guide-proxies.html) for how to configure maven proxies.
