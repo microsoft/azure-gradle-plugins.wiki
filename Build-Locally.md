@@ -18,7 +18,7 @@
         mavenCentral()
       }
       dependencies {
-        classpath "com.microsoft.azure:azure-functions-gradle-plugin:1.6.0-SNAPSHOT"
+        classpath "com.microsoft.azure:azure-functions-gradle-plugin:1.7.0"
       }
     }
     ```
