@@ -178,9 +178,7 @@ runtime {
   os = 'docker'
   image = 'redis'
   registryUrl = 'http://192.168.56.101:5000/v2'
-  authentication {
-    username = 'a'
-    password = 'b'
-  }
+  username = 'a'
+  password = 'b'  
 }
 ```
