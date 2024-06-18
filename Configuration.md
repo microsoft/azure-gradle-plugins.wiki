@@ -77,7 +77,7 @@ All valid regions are listed as below. Read more at [Azure Region Availability](
 ### Supported Pricing Tiers
 **Consumption plan** is the default if you don't specify anything for your Azure Functions.
 
-You can also run Functions within your App Service Plan. Both [Premium plan](https://docs.microsoft.com/en-us/azure/azure-functions/functions-scale#premium-plan) and [Dedicated plan](https://docs.microsoft.com/en-us/azure/azure-functions/functions-scale#app-service-plan) are supoorted. All valid pricing tiers are listed as below.
+You can also run Functions within your App Service Plan. Both [Premium plan](https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan) and [Dedicated plan](https://learn.microsoft.com/en-us/azure/azure-functions/dedicated-plan) are suported. All valid pricing tiers are listed as below.
 Read more at [Azure App Service Plan Pricing](https://azure.microsoft.com/en-us/pricing/details/app-service/).
 - [Consumption plan](https://learn.microsoft.com/en-us/azure/azure-functions/consumption-plan)
   - `Consmuption`
